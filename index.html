@@ -154,14 +154,21 @@ document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(
  q.querySelectorAll('button').forEach(b=>{if(b.textContent===q.dataset.a)b.classList.add('ok')});
  if(btn.textContent===q.dataset.a)right++;else btn.classList.add('no');
  if(done===total)document.getElementById('score').textContent=`نتيجتك ${right} من ${total}${right===total?'، ممتاز!':'، راجع الموضوعات وجرّب تاني.'}`;})));
-// عدّاد الزوار: خدمة counterapi.dev المجانية، ويُحسب كل متصفح مرة واحدة
+// عدّاد الزوار: يجرّب خدمتين مجانيتين، ويُحسب كل متصفح مرة واحدة
 (async()=>{const el=document.getElementById('vcount');
  const NS='bit-computer-site-mzahr',KEY='visits';
- try{const seen=localStorage.getItem('bit_seen');
-  const r=await fetch(`https://api.counterapi.dev/v1/${NS}/${KEY}/${seen?'':'up'}`);
-  const d=await r.json();el.textContent=Number(d.count).toLocaleString('ar-EG');
-  try{localStorage.setItem('bit_seen','1')}catch(_){}
- }catch(_){el.textContent='—'}})();
+ let seen=null;try{seen=localStorage.getItem('bit_seen2')}catch(_){}
+ const tries=[
+  [`https://api.counterapi.dev/v1/${NS}/${KEY}/up`,`https://api.counterapi.dev/v1/${NS}/${KEY}`],
+  [`https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`,`https://abacus.jasoncameron.dev/get/${NS}/${KEY}`]
+ ];
+ for(const [hit,get] of tries){
+  try{const r=await fetch(seen?get:hit);const d=await r.json();
+   const n=Number(d.count??d.value);
+   if(Number.isFinite(n)){el.textContent=n.toLocaleString('ar-EG');try{localStorage.setItem('bit_seen2','1')}catch(_){}return}
+  }catch(_){}
+ }
+ el.textContent='—';})();
 </script>
 </body>
 </html>
