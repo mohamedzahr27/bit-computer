@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بِت — منصة الحاسب الآلي وتكنولوجيا المعلومات</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B2A4A;--paper:#EEF3F8;--card:#FFF;--sun:#F2B705;--sky:#2A9DCC;--muted:#4D5B78;--line:#C9D4E3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E6EDF7;--paper:#0F1A30;--card:#18264A;--sun:#F7C62F;--sky:#5BBDE6;--muted:#A9B6CF;--line:#2C3D63;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#E6EDF7;--paper:#0F1A30;--card:#18264A;--sun:#F7C62F;--sky:#5BBDE6;--muted:#A9B6CF;--line:#2C3D63;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,7vw,4.2rem)}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.3rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:3.2rem 0}p{max-width:64ch;margin:0 0 1em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1rem;height:60px;overflow-x:auto;white-space:nowrap}
+.logo{font-family:Lalezar,sans-serif;font-size:1.6rem;margin-inline-end:auto;text-decoration:none;color:var(--ink)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700}nav a:hover{color:var(--sky)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{padding:2.5rem 0}.lead{font-size:1.2rem;color:var(--muted)}
+.visits{display:inline-flex;gap:.6rem;align-items:center;border:2px solid var(--ink);border-radius:999px;padding:.3rem 1rem;font-weight:700;margin-bottom:1.2rem}
+.visits b{font-size:1.3rem;color:var(--sky)}
+.conv{margin-top:1.6rem;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--sun);padding:1.2rem}
+.conv label{font-weight:700;display:block;margin-bottom:.4rem}
+.conv input{width:100%;font:inherit;font-size:1.3rem;padding:.6rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.bits{direction:ltr;display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem;min-height:2.4rem}
+.byte{font:700 .95rem/1 Consolas,monospace;padding:.45rem .5rem;border-radius:6px;background:var(--ink);color:var(--paper)}.byte b{color:var(--sun)}
+.hint{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
+.cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.step{padding:1.2rem;background:var(--card);border-inline-start:3px solid var(--ink)}.step:first-child{border-inline-start:0}
+.n{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--sun);color:#1B2A4A;font-weight:700}
+.step p,.t p,.t li{color:var(--muted)}.step p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.t{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.3rem}
+.t ul{margin:0;padding-inline-start:1.2rem}
+.proto{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:14px}
+.proto th,.proto td{padding:.8rem 1rem;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+.proto th{background:var(--ink);color:var(--paper)}
+.tag{direction:ltr;display:inline-block;font-weight:700;background:var(--sun);color:#1B2A4A;border-radius:6px;padding:0 .5rem}
+.layers{display:flex;flex-direction:column;gap:.4rem;margin-top:1.2rem;max-width:560px}
+.layers div{border:2px solid var(--ink);border-bottom-width:5px;border-radius:8px;padding:.4rem 1rem;background:var(--card)}
+.layers span{color:var(--muted);font-size:.95rem}
+.edu{background:var(--ink);color:var(--paper)}.edu .t{background:transparent;border-color:var(--sky)}.edu .t p{color:var(--paper);opacity:.85}.edu h2,.edu h3{color:var(--sun)}
+.q{margin-bottom:1.3rem}.q p{font-weight:700;margin-bottom:.5rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts button{font:inherit;cursor:pointer;padding:.45rem 1rem;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.opts .ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff}.opts .no{background:#C8463C;border-color:#C8463C;color:#fff}
+#score{font-size:1.2rem;font-weight:700;color:var(--sky)}
+.share{display:flex;flex-wrap:wrap;gap:.6rem}
+.share a,.share button{font:inherit;font-weight:700;cursor:pointer;padding:.6rem 1.2rem;border-radius:10px;border:0;color:#fff;text-decoration:none}
+.wa{background:#1F9D55}.fb{background:#1877F2}.tg{background:#229ED9}.xx{background:#222}.cp{background:var(--sky)}
+footer{padding:2rem 0;color:var(--muted);border-top:2px solid var(--line);font-size:.95rem}
+@media (max-width:720px){.step{border-inline-start:0;border-top:3px solid var(--ink)}.step:first-child{border-top:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">بِت</a><a href="#cycle">الحاسب</a><a href="#protocols">البروتوكولات</a><a href="#edtech">تكنولوجيا التعليم</a><a href="#quiz">اختبر نفسك</a><a href="#share">شارك</a></div></nav>
+<header id="top"><div class="wrap">
+  <div class="visits">👀 عدد الزوار: <b id="vcount">…</b></div>
+  <h1>كل حاجة في الكمبيوتر بتبدأ بصفر وواحد</h1>
+  <p class="lead">منصة تعليمية لمادة الحاسب الآلي وتكنولوجيا المعلومات للمرحلة الإعدادية. الحاسب بيفهم الكهرباء بس: موجودة (1) أو مش موجودة (0). جرّب بنفسك.</p>
+  <div class="conv"><label for="name">اكتب اسمك بالإنجليزي</label><input id="name" value="Bit" maxlength="16" autocomplete="off"><div class="bits" id="bits" aria-live="polite"></div><p class="hint" id="count"></p></div>
+</div></header>
+
+<section id="cycle"><div class="wrap">
+  <h2>دورة عمل الحاسب</h2>
+  <div class="cycle">
+    <div class="step"><span class="n">1</span><h3>الإدخال</h3><p>لوحة المفاتيح، الماوس، الميكروفون، الكاميرا.</p></div>
+    <div class="step"><span class="n">2</span><h3>المعالجة</h3><p>المعالج (CPU) ينفّذ مليارات العمليات في الثانية.</p></div>
+    <div class="step"><span class="n">3</span><h3>الإخراج</h3><p>الشاشة، الطابعة، السماعات.</p></div>
+    <div class="step"><span class="n">4</span><h3>التخزين</h3><p>الهارد وSSD والفلاشة تحفظ البيانات بعد إغلاق الجهاز.</p></div>
+  </div>
+  <div class="grid" style="margin-top:1rem">
+    <div class="t"><h3>أنواع الذاكرة</h3><p><strong>RAM</strong> مؤقتة وسريعة وتُمسح بانقطاع الكهرباء. <strong>ROM</strong> دائمة للقراءة فقط. <strong>المساعدة</strong> كبيرة وتحفظ الملفات.</p></div>
+    <div class="t"><h3>وحدات القياس</h3><p>8 بت = 1 بايت، و1024 بايت = 1 كيلوبايت، ثم ميجابايت وجيجابايت وتيرابايت.</p></div>
+    <div class="t"><h3>الأمان الرقمي</h3><ul><li>كلمة سر قوية ومختلفة لكل حساب</li><li>تفعيل التحقق بخطوتين</li><li>عدم فتح روابط مجهولة</li></ul></div>
+  </div>
+</div></section>
+
+<section id="protocols"><div class="wrap">
+  <h2>بروتوكولات الشبكات</h2>
+  <p>البروتوكول هو مجموعة قواعد متفق عليها تنظّم طريقة تبادل البيانات بين الأجهزة، زي لغة مشتركة يفهمها الجهازين.</p>
+  <div class="scroll"><table class="proto">
+    <tr><th>البروتوكول</th><th>وظيفته</th><th>مثال من حياتك</th></tr>
+    <tr><td><span class="tag">TCP/IP</span></td><td>تقسيم البيانات لحزم وتوصيلها للعنوان الصحيح</td><td>أساس الإنترنت كله</td></tr>
+    <tr><td><span class="tag">HTTP / HTTPS</span></td><td>نقل صفحات الويب، وHTTPS نسخة مشفّرة وآمنة</td><td>علامة القفل في المتصفح</td></tr>
+    <tr><td><span class="tag">DNS</span></td><td>تحويل اسم الموقع إلى عنوان IP رقمي</td><td>كتابة google.com بدل الأرقام</td></tr>
+    <tr><td><span class="tag">SMTP / IMAP</span></td><td>إرسال البريد الإلكتروني واستقباله</td><td>Gmail</td></tr>
+    <tr><td><span class="tag">FTP</span></td><td>رفع الملفات وتنزيلها بين جهاز وخادم</td><td>رفع ملفات موقع على السيرفر</td></tr>
+    <tr><td><span class="tag">DHCP</span></td><td>إعطاء كل جهاز عنوان IP تلقائيًا</td><td>اتصال موبايلك بالواي فاي</td></tr>
+  </table></div>
+  <h3 style="margin-top:1.6rem">طبقات نموذج TCP/IP</h3>
+  <div class="layers">
+    <div><strong>التطبيقات</strong> <span>HTTP، DNS، SMTP</span></div>
+    <div><strong>النقل</strong> <span>TCP، UDP</span></div>
+    <div><strong>الإنترنت</strong> <span>IP</span></div>
+    <div><strong>الوصول للشبكة</strong> <span>Ethernet، Wi-Fi</span></div>
+  </div>
+</div></section>
+
+<section id="edtech" class="edu"><div class="wrap">
+  <h2>أحدث تقنيات التكنولوجيا في التعليم</h2>
+  <div class="grid">
+    <div class="t"><h3>🤖 الذكاء الاصطناعي</h3><p>مساعدات ذكية تشرح الدرس وتجاوب الطالب في أي وقت، وتساعد المعلم في إعداد الاختبارات والتصحيح.</p></div>
+    <div class="t"><h3>🥽 الواقع الافتراضي والمعزز</h3><p>رحلة داخل اللوحة الأم أو جسم الإنسان بنظارة VR، أو مجسمات ثلاثية الأبعاد تظهر فوق الكتاب بالـ AR.</p></div>
+    <div class="t"><h3>🎮 التلعيب</h3><p>منصات زي Kahoot وNearpod وWordwall تحوّل المراجعة لمسابقة بالنقاط والشارات.</p></div>
+    <div class="t"><h3>📚 أنظمة إدارة التعلم</h3><p>Google Classroom وMicrosoft Teams ومنصات الوزارة لتوزيع الدروس والواجبات ومتابعة الدرجات.</p></div>
+    <div class="t"><h3>🎯 التعلم التكيفي</h3><p>أنظمة تقيس مستوى كل طالب وتقدّم له محتوى وأسئلة على قد مستواه.</p></div>
+    <div class="t"><h3>🔄 الفصل المقلوب</h3><p>الطالب يشاهد الشرح في البيت، ووقت الحصة يكون للتطبيق والنقاش وحل المشكلات.</p></div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2>اختبر نفسك</h2>
+  <div class="q" data-a="RAM"><p>أي ذاكرة تُمسح عند إغلاق الجهاز؟</p><div class="opts"><button>ROM</button><button>RAM</button><button>الهارد ديسك</button></div></div>
+  <div class="q" data-a="8"><p>البايت الواحد فيه كام بت؟</p><div class="opts"><button>2</button><button>8</button><button>1024</button></div></div>
+  <div class="q" data-a="DNS"><p>أي بروتوكول يحوّل اسم الموقع لعنوان IP؟</p><div class="opts"><button>FTP</button><button>DNS</button><button>SMTP</button></div></div>
+  <div class="q" data-a="HTTPS"><p>علامة القفل في المتصفح معناها إن الموقع بيستخدم:</p><div class="opts"><button>HTTP</button><button>HTTPS</button><button>DHCP</button></div></div>
+  <div class="q" data-a="الماوس"><p>أي جهاز من دول وحدة إدخال؟</p><div class="opts"><button>الطابعة</button><button>الشاشة</button><button>الماوس</button></div></div>
+  <p id="score">جاوب على الأسئلة الخمسة.</p>
+</div></section>
+
+<section id="share"><div class="wrap">
+  <h2>شارك المنصة</h2>
+  <div class="share">
+    <a class="wa" id="s-wa" target="_blank" rel="noopener">واتساب</a><a class="fb" id="s-fb" target="_blank" rel="noopener">فيسبوك</a><a class="tg" id="s-tg" target="_blank" rel="noopener">تيليجرام</a><a class="xx" id="s-x" target="_blank" rel="noopener">X</a><button class="cp" id="s-cp">نسخ الرابط</button>
+  </div>
+  <p class="hint" id="cpmsg"></p>
+</div></section>
+
+<footer><div class="wrap">إعداد: أ. محمد زهر سيد عبدالظاهر، معلم الحاسب الآلي.</div></footer>
+
+<script>
+const URL_=location.href.split('#')[0],MSG='منصة بِت لتعلم الحاسب الآلي وتكنولوجيا المعلومات: ';
+const e=encodeURIComponent;
+document.getElementById('s-wa').href='https://wa.me/?text='+e(MSG+URL_);
+document.getElementById('s-fb').href='https://www.facebook.com/sharer/sharer.php?u='+e(URL_);
+document.getElementById('s-tg').href='https://t.me/share/url?url='+e(URL_)+'&text='+e(MSG);
+document.getElementById('s-x').href='https://twitter.com/intent/tweet?url='+e(URL_)+'&text='+e(MSG);
+document.getElementById('s-cp').onclick=async()=>{const m=document.getElementById('cpmsg');try{await navigator.clipboard.writeText(URL_);m.textContent='تم نسخ الرابط.'}catch(_){m.textContent='الرابط: '+URL_}};
+const inp=document.getElementById('name'),out=document.getElementById('bits'),cnt=document.getElementById('count');
+function draw(){out.textContent='';let n=0;for(const ch of inp.value){const c=ch.charCodeAt(0);if(c>255)continue;n++;const s=document.createElement('span');s.className='byte';s.title=ch;for(const d of c.toString(2).padStart(8,'0')){if(d==='1'){const b=document.createElement('b');b.textContent='1';s.appendChild(b)}else s.appendChild(document.createTextNode('0'))}out.appendChild(s)}
+cnt.textContent=n?`${n} بايت = ${n*8} بت. كل 1 أصفر معناه تيار كهربائي شغّال.`:'اكتب حروف إنجليزي عشان تشوفها بالصفر والواحد.'}
+inp.addEventListener('input',draw);draw();
+let right=0,done=0;const total=document.querySelectorAll('.q').length;
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{if(q.dataset.done)return;q.dataset.done=1;done++;
+ q.querySelectorAll('button').forEach(b=>{if(b.textContent===q.dataset.a)b.classList.add('ok')});
+ if(btn.textContent===q.dataset.a)right++;else btn.classList.add('no');
+ if(done===total)document.getElementById('score').textContent=`نتيجتك ${right} من ${total}${right===total?'، ممتاز!':'، راجع الموضوعات وجرّب تاني.'}`;})));
+// عدّاد الزوار: خدمة counterapi.dev المجانية، ويُحسب كل متصفح مرة واحدة
+(async()=>{const el=document.getElementById('vcount');
+ const NS='bit-computer-site-mzahr',KEY='visits';
+ try{const seen=localStorage.getItem('bit_seen');
+  const r=await fetch(`https://api.counterapi.dev/v1/${NS}/${KEY}/${seen?'':'up'}`);
+  const d=await r.json();el.textContent=Number(d.count).toLocaleString('ar-EG');
+  try{localStorage.setItem('bit_seen','1')}catch(_){}
+ }catch(_){el.textContent='—'}})();
+</script>
+</body>
+</html>
